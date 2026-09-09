@@ -1,8 +1,8 @@
-# Remocn to HyperFrames porting contract
+# Upstream to HyperFrames porting contract
 
 ## Product shape
 
-Hyfrme is HyperFrames-first. Remocn appears as the attributed source reference
+Hyfrme is HyperFrames-first. Remocn and Snapcn appear as attributed source references
 and in the comparison lab; it is not the project's identity. Catalog cards and
 component pages lead with the HyperFrames render, controls, source, and install
 path.
@@ -15,7 +15,7 @@ fixture.
 
 Every port has a parity manifest containing:
 
-1. The pinned Remocn commit and source path.
+1. The upstream repository, pinned commit, and source path.
 2. Canonical dimensions, fps, duration, font, background, and props.
 3. The port classification: mechanical, native rewrite, or blocked.
 4. HyperFrames check results and render-comparison metrics.
@@ -38,7 +38,7 @@ code.
 ## Validation pipeline
 
 1. Inspect the upstream source for translation blockers.
-2. Render Remocn at the pinned commit with PNG frames and a fixed color path.
+2. Render the upstream at the pinned commit with PNG frames and a fixed color path.
 3. Run `hyperframes check`, then render the port at identical dimensions/fps.
 4. Compute SSIM and save the videos, summary, and frame strip. Use lossless PNG
    frames when full-frame noise makes independent video encoders the dominant
@@ -90,7 +90,7 @@ installation or include Remotion runtime code.
   and SSIM; HyperFrames 0.7.64 does not fingerprint `background-position` as
   geometry motion, so no full-check claim is made for that item.
 
-All 85 composition/data items are verified with the same
+The original 85 composition/data items are verified with the same
 compiled-source runtime.
 
 - All 85 strict renders passed.
@@ -116,21 +116,21 @@ compiled-source runtime.
   HyperFrames check; `shader-gem-smoke` passes runtime, motion, and contrast but
   retains the checker's documented `sweep_static` WebGL-canvas heuristic in its
   parity manifest.
-- The latest upstream update adds `slide-swap` and `spring-settle`, plus the
+- A previous upstream update adds `slide-swap` and `spring-settle`, plus the
   internal `scene-motion` helper used directly by `spring-settle`. Both public
   blocks pass the full HyperFrames check. Their mean SSIM scores are 0.997717
   and 0.998177 across 210 and 213 canonical frames respectively.
 - `progress-steps`, number wheels, intentional overlay scenes, and static
   backdrops retain strict-render-only claims where the full checker reports
   known heuristic false positives. Per-item manifests state the exact result.
-- The current pin adds five WebGL transitions, ten continuous canvas filters,
+- A previous pin adds five WebGL transitions, ten continuous canvas filters,
   and TV Power Off. All 16 use Remocn's `canvas-presentation` helper through a
   deterministic HyperFrames frame clock. Their mean SSIM is 0.990547, with a
   0.967230–0.997402 range. Security Cam and VHS use lossless PNG comparisons
   because their full-frame noise is distorted differently by independent
   H.264 encoders.
 
-All 45 UI primitives and flows are verified.
+The original 45 UI primitives and flows are verified.
 
 - All 45 strict renders passed.
 - Family mean SSIM: 0.999585.
@@ -146,11 +146,17 @@ All 45 UI primitives and flows are verified.
 
 ## Coverage status
 
-The pinned visual inventory at Remocn
-`3099150eecace1ded8cf651e4063d714e40d96f3` is complete: 271/271 ports have
-passing parity manifests. The six non-visual upstream entries—`brush`,
-`canvas-presentation`, `icons-core`, `remocn-ui`, `scene-motion`, and
-`stop-motion`—are shared runtime helpers rather than catalog blocks.
+The audited Remocn inventory at
+`5a5f3a7d2524c01d050e20bfb8859c93f2b3f663` contains 297 public visual components.
+The catalog also retains the previously verified `progress-steps` and
+`data-flow-pipes` ports, which upstream removed. The six helper entries,
+`brush`, `canvas-presentation`, `icons-core`, `remocn-ui`, `scene-motion`, and
+`stop-motion`, do not become catalog blocks.
+
+Inventory reads the authored family registries referenced by `registry.json`.
+This includes `select-menu`, whose published docs and family registry precede
+its inclusion in the generated root registry. Unpublished source experiments
+are excluded.
 
 Hyfrme mirrors Remocn's minimum speed of 1 for the 11 progress-driven scenes
 whose payoff depends on reaching the final frame. The maximum remains 4 and the
@@ -158,3 +164,120 @@ step remains 0.25 in the website customizer, installed metadata, and CLI.
 
 Upstream changes should open a review issue; they must never overwrite a
 passing port automatically.
+
+## Latest Remocn additions
+
+The September 2026 update adds 21 text effects, Lens Zoom, Radial Burst, Stage,
+Search Reveal, and Select Menu at commit
+`3e03565f5c0001e143c2ed941eea7c3181f13260`. Their canonical fixtures use
+Remotion 4.0.513 and the source lockfile's exact dependencies. Fonts and images
+are frozen locally with hashes, attribution, and licenses in
+`assets/remocn-additions/manifest.json`.
+
+All 26 pass strict rendering and exact alpha across 2,808 frames. Their
+frame-weighted mean SSIM is 0.999026, the lowest component mean is 0.995460,
+and the lowest frame scores 0.989160. Nineteen pass the full HyperFrames check;
+seven retain the reviewed source findings described below.
+
+Cursor Gravity and Type Fossil add another 388 verified frames at commit
+`5a5f3a7d2524c01d050e20bfb8859c93f2b3f663`. Both pass the full HyperFrames
+check and exact alpha comparison. Mean SSIM is 0.999666 and 0.999906,
+respectively. Their separate asset manifest is
+`assets/remocn-additions-2026-09-09/manifest.json`. Select it with
+`REMOCN_ASSET_MANIFEST` when running `setup:remocn-latest`.
+
+Use the isolated checkout so older fixtures retain their original pins:
+
+```bash
+npm run setup:remocn-latest
+export REMOCN_SOURCE=.work/remocn-3e03565f5c0001e143c2ed941eea7c3181f13260
+node scripts/generate-text-ports.mjs --only lens-zoom,kinetic-warp
+node scripts/verify-text-ports.mjs --lossless --only lens-zoom,kinetic-warp --browser-gpu
+npm run build:catalog
+npm run sync:registry
+npm run sync:catalog
+npm run check
+npm run build
+npm pack ./cli --dry-run
+```
+
+The lossless verifier installs through the CLI, runs the full HyperFrames check,
+and compares every PNG frame. Remotion uses `angle-egl` to match the hardware
+HyperFrames renderer; software canvas downsampling changes alpha edges. Each component must reach 0.99 mean and 0.95
+minimum frame SSIM with exact alpha. `--reuse-reference` reuses unchanged source
+frames; `--resume` skips only fixtures whose source, installed files, checker
+exceptions, browser, and verifier fingerprints still match.
+
+Authored text overlays can trigger checker errors despite matching source
+frames. Exact findings and source-specific reasons are retained in
+`catalog/remocn-check-exceptions.json` and each parity manifest. SVG extrusion,
+trails, and morph blends use intentional-overlap annotations on their text
+layers. Other layout, contrast, and motion findings remain visible. Shared Speed
+controls are omitted when the source does not read them. Kinetic Warp keeps
+its transparent output, with a black website preview behind its white text.
+
+## Snapcn workflow
+
+All 39 pinned Snapcn visual components are verified across 5,744 frames. The
+frame-weighted mean SSIM is 0.998594; every component averages at least 0.990681,
+and the lowest individual frame scores 0.957827. Together with the 299 Remocn
+ports, the catalog contains 338 components.
+
+Thirty-three Snapcn blocks pass the full HyperFrames check. Answer Highlight,
+Announce Title, Logo Drift, Follower Rush, Roster Grant, and Wordmark Cut retain narrowly reviewed findings
+from the source's contrast choices, gradient text, or photo overlays. Their
+original appearance is preserved; exact findings and reasons remain in the
+parity manifests and `catalog/snapcn-check-exceptions.json`.
+
+Snapcn has its own pinned inventory and fixtures under `catalog/snapcn-*.json`.
+Its blocks use `snapcn-` names to preserve existing installations when names
+overlap. Repository attribution and reference video paths flow from each parity
+manifest into the website's badges, source filter, and comparison player.
+
+```bash
+npm run setup:snapcn
+npm run generate:snapcn
+npm run verify:snapcn
+npm run build:catalog
+npm run sync:registry
+npm run sync:catalog
+npm run check
+npm run build
+npm pack ./cli --dry-run
+```
+
+The setup and commands preserve each fixture's source pin. The original 37 use
+`353803b506dba0cb7ca13bb45b0d099690400815`; Roster Grant and Wordmark Cut use
+`bc5b59f3f0fad9657b338fa62349a55fa33f160f`.
+
+For a focused edit, use `npm run generate:snapcn -- --only snapcn-text-reveal`
+and `npm run verify:snapcn -- --only snapcn-text-reveal`. The verifier accepts `--reuse-reference` and `--resume`;
+cached results must match the current fixture/source/artifact fingerprints.
+
+Snapcn comparisons use every lossless frame at the upstream dimensions,
+frame rate, duration, and defaults. RGB must reach at least 0.99 mean SSIM and
+0.95 minimum frame SSIM; every alpha plane must match exactly. Verification
+installs each block through the real CLI and renders the nested composition,
+exercising paths and source initialization. Full HyperFrames check results,
+per-frame alpha hashes, and a worst-frame comparison accompany each parity
+manifest. The verifier uses one recorded Chromium executable for
+both engines, hardware browser compositing, and `--video-frame-format png`.
+Use PNG video extraction when rendering installed Snapcn video blocks to retain
+this fidelity. Software compositing can change blur and image resampling.
+
+Read [the Snapcn license audit](SNAPCN_AUDIT.md) before changing dependencies or
+assets. Paper imports must resolve to the frozen Apache source, not the older
+restricted npm archive. Run `npm run validate:snapcn` to verify the frozen
+inventory, license texts, asset hashes, and installed copyright notices offline.
+
+## Browser previews
+
+The customizer resolves packaged images and fonts through each block manifest.
+Verify the detail page as well as the saved render: a correct render does not
+prove browser asset paths work. Browser video tests must use a server that
+supports HTTP range requests, such as `vite preview`.
+
+The 16 `html-in-canvas` blocks require browser capture APIs unavailable in
+standard Chrome. When these APIs are absent, the detail page plays the verified
+HyperFrames render and labels it as default settings. Customized values still
+appear in the install command, but cannot be previewed live in that browser.

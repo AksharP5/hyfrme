@@ -2,28 +2,35 @@
   "summary": {
     "upstream": {
       "repository": "https://github.com/Remocn/remocn",
-      "commit": "3099150eecace1ded8cf651e4063d714e40d96f3"
+      "commit": "5a5f3a7d2524c01d050e20bfb8859c93f2b3f663"
     },
-    "totalRegistryItems": 277,
-    "visualItems": 271,
+    "totalRegistryItems": 303,
+    "visualItems": 297,
     "sharedRuntimeItems": 6,
     "byFamily": {
-      "core": 127,
+      "core": 152,
       "icons": 100,
-      "ui": 44
+      "ui": 45
     },
     "byTranslationClass": {
-      "interop-or-native-rewrite": 27,
-      "manual-review": 33,
-      "mechanical-candidate": 211,
+      "interop-or-native-rewrite": 31,
+      "manual-review": 36,
+      "mechanical-candidate": 230,
       "shared-runtime": 6
     },
     "coverage": {
-      "publishedItems": 271,
+      "publishedItems": 297,
       "missingItems": [],
-      "extraItems": []
+      "extraItems": [
+        "data-flow-pipes",
+        "progress-steps"
+      ]
     },
     "blockerItems": [
+      "rush-type",
+      "kinetic-morph-text",
+      "kinetic-warp",
+      "stretch-in",
       "shader-mesh-gradient",
       "shader-grain-gradient",
       "shader-warp",
@@ -265,7 +272,7 @@
           "target": "components/remocn/scale-down-fade.tsx"
         }
       ],
-      "sourceLineCount": 110,
+      "sourceLineCount": 111,
       "features": [
         "interpolate",
         "font"
@@ -329,10 +336,44 @@
           "target": "components/remocn/focus-blur-resolve.tsx"
         }
       ],
-      "sourceLineCount": 114,
+      "sourceLineCount": 115,
       "features": [
         "interpolate",
         "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "lens-zoom",
+      "title": "Lens Zoom",
+      "description": "A hard cut disguised as a lens punch-in: barrel distortion, zoom blur, chromatic split and camera shake around the splice.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion",
+        "@remotion/transitions"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/lens-zoom/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/lens-zoom.tsx"
+        }
+      ],
+      "sourceLineCount": 536,
+      "features": [
+        "transition",
+        "interpolate",
+        "svg"
       ],
       "lint": {
         "files_scanned": 2,
@@ -408,6 +449,619 @@
       "translationClass": "mechanical-candidate"
     },
     {
+      "name": "word-stream",
+      "title": "Word Stream",
+      "description": "Voiceover-paced phrases that build word by word — the next word looms as a blurred ghost before it resolves, then the phrase cuts away.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/word-stream/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/word-stream.tsx"
+        }
+      ],
+      "sourceLineCount": 180,
+      "features": [
+        "interpolate",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "word-push",
+      "title": "Word Push",
+      "description": "A phrase builds from its first word centered: each next word drives in from the right and pushes the line left, easing into the new center.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/word-push/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/word-push.tsx"
+        }
+      ],
+      "sourceLineCount": 153,
+      "features": [
+        "interpolate",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "sheen-slide-in",
+      "title": "Sheen Slide In",
+      "description": "A title glides in from the right with an exponential settle and a slow final creep to center, while a gradient sheen sweeps once through the glyphs.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/sheen-slide-in/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/sheen-slide-in.tsx"
+        }
+      ],
+      "sourceLineCount": 146,
+      "features": [
+        "interpolate",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "squeeze-in",
+      "title": "Squeeze In",
+      "description": "Characters appear one by one on a tight stagger; when the last one lands, every letter gap compresses as one and the word squeezes together.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/squeeze-in/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/squeeze-in.tsx"
+        }
+      ],
+      "sourceLineCount": 102,
+      "features": [
+        "interpolate",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "fog-rise",
+      "title": "Fog Rise",
+      "description": "Display text resolves out of fog: characters sharpen from heavy blur center-out with vertical streaks dissolving above them, as if rising along the z-axis.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/fog-rise/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/fog-rise.tsx"
+        }
+      ],
+      "sourceLineCount": 150,
+      "features": [
+        "spring",
+        "interpolate",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "caret-swap",
+      "title": "Caret Swap",
+      "description": "A gradient caret swells into a block that consumes the first phrase right-to-left, collapses back and types the second phrase out with a blinking caret.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/caret-swap/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/caret-swap.tsx"
+        }
+      ],
+      "sourceLineCount": 227,
+      "features": [
+        "interpolate",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "zoom-words",
+      "title": "Zoom Words",
+      "description": "A close-up word reveal: huge words fade into a long line while the camera rides the write head, the line streaming off-frame as the shot eases into focus.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/zoom-words/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/zoom-words.tsx"
+        }
+      ],
+      "sourceLineCount": 163,
+      "features": [
+        "interpolate",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "centered-word-build",
+      "title": "Centered Word Build",
+      "description": "Words appear sharply from below while the centered phrase pushes cumulatively closer on every beat, then clears through a soft left-to-right opacity wipe.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/centered-word-build/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/centered-word-build.tsx"
+        }
+      ],
+      "sourceLineCount": 163,
+      "features": [
+        "interpolate",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "inline-pill-takeover",
+      "title": "Inline Pill Takeover",
+      "description": "A clipped pill expands inside a sentence, physically pushes the surrounding words apart, removes them through blur and takes over the frame with a fast camera punch-in.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/inline-pill-takeover/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/inline-pill-takeover.tsx"
+        }
+      ],
+      "sourceLineCount": 217,
+      "features": [
+        "interpolate",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "typed-split-wipe",
+      "title": "Typed Split Wipe",
+      "description": "A centered cursorless type build holds, then exits through opposing fixed-layout glyph wipes that leave the anchor visible longest.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/typed-split-wipe/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/typed-split-wipe.tsx"
+        }
+      ],
+      "sourceLineCount": 160,
+      "features": [
+        "interpolate",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "shadow-sweep-text",
+      "title": "Shadow Sweep Text",
+      "description": "A line rises up and left while one dense dark shadow uncovers it and a second shadow sweeps back across it for the exit.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/shadow-sweep-text/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/shadow-sweep-text.tsx"
+        }
+      ],
+      "sourceLineCount": 164,
+      "features": [
+        "interpolate",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "outline-fill-track-text",
+      "title": "Outline Fill Track Text",
+      "description": "A rising lead word gives way to an outlined value that fills from left to right while both travel on one continuous track.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/outline-fill-track-text/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/outline-fill-track-text.tsx"
+        }
+      ],
+      "sourceLineCount": 237,
+      "features": [
+        "interpolate",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 1,
+        "infos": 0,
+        "findings": [
+          {
+            "file": "registry/remocn/outline-fill-track-text/index.tsx",
+            "line": 82,
+            "column": 24,
+            "severity": "warning",
+            "rule": "r2hf/use-memo",
+            "message": "useMemo — typically decorative, no HF equivalent needed",
+            "recommendation": "Drop the wrapper, compute inline"
+          }
+        ]
+      },
+      "translationClass": "manual-review"
+    },
+    {
+      "name": "gradient-scale-cut-text",
+      "title": "Gradient Scale Cut Text",
+      "description": "An oversized gradient reveal snaps to a separate compact blurred line that settles left while the reveal continues.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/gradient-scale-cut-text/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/gradient-scale-cut-text.tsx"
+        }
+      ],
+      "sourceLineCount": 216,
+      "features": [
+        "interpolate",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "rush-type",
+      "title": "Rush Type",
+      "description": "A resting white word blasts through vertical scale motion, separating into energy-conserving RGB shutter trails before the next word resolves.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/rush-type/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/rush-type.tsx"
+        }
+      ],
+      "sourceLineCount": 1165,
+      "features": [
+        "shader",
+        "state",
+        "effect",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 3,
+        "blockers": 7,
+        "warnings": 5,
+        "infos": 0,
+        "findings": [
+          {
+            "file": "registry/remocn/rush-type/index.tsx",
+            "line": 1015,
+            "column": 37,
+            "severity": "blocker",
+            "rule": "r2hf/use-state",
+            "message": "useState detected — Remotion compositions that drive animation via React state are not deterministic frame-capture targets in HyperFrames",
+            "recommendation": "Use the runtime interop pattern from PR #214 instead of attempting a translation"
+          },
+          {
+            "file": "registry/remocn/rush-type/index.tsx",
+            "line": 1016,
+            "column": 41,
+            "severity": "blocker",
+            "rule": "r2hf/use-state",
+            "message": "useState detected — Remotion compositions that drive animation via React state are not deterministic frame-capture targets in HyperFrames",
+            "recommendation": "Use the runtime interop pattern from PR #214 instead of attempting a translation"
+          },
+          {
+            "file": "registry/remocn/rush-type/index.tsx",
+            "line": 1017,
+            "column": 26,
+            "severity": "blocker",
+            "rule": "r2hf/use-state",
+            "message": "useState detected — Remotion compositions that drive animation via React state are not deterministic frame-capture targets in HyperFrames",
+            "recommendation": "Use the runtime interop pattern from PR #214 instead of attempting a translation"
+          },
+          {
+            "file": "registry/remocn/rush-type/index.tsx",
+            "line": 1017,
+            "column": 41,
+            "severity": "warning",
+            "rule": "r2hf/delay-render",
+            "message": "delayRender() — HF waits on asset readiness via the Frame Adapter pattern",
+            "recommendation": "Drop the call; HF handles this transparently"
+          },
+          {
+            "file": "registry/remocn/rush-type/index.tsx",
+            "line": 1019,
+            "column": 17,
+            "severity": "warning",
+            "rule": "r2hf/use-memo",
+            "message": "useMemo — typically decorative, no HF equivalent needed",
+            "recommendation": "Drop the wrapper, compute inline"
+          },
+          {
+            "file": "registry/remocn/rush-type/index.tsx",
+            "line": 1020,
+            "column": 30,
+            "severity": "warning",
+            "rule": "r2hf/use-memo",
+            "message": "useMemo — typically decorative, no HF equivalent needed",
+            "recommendation": "Drop the wrapper, compute inline"
+          },
+          {
+            "file": "registry/remocn/rush-type/index.tsx",
+            "line": 1024,
+            "column": 21,
+            "severity": "warning",
+            "rule": "r2hf/use-memo",
+            "message": "useMemo — typically decorative, no HF equivalent needed",
+            "recommendation": "Drop the wrapper, compute inline"
+          },
+          {
+            "file": "registry/remocn/rush-type/index.tsx",
+            "line": 1025,
+            "column": 22,
+            "severity": "warning",
+            "rule": "r2hf/use-memo",
+            "message": "useMemo — typically decorative, no HF equivalent needed",
+            "recommendation": "Drop the wrapper, compute inline"
+          },
+          {
+            "file": "registry/remocn/rush-type/index.tsx",
+            "line": 1039,
+            "column": 3,
+            "severity": "blocker",
+            "rule": "r2hf/use-effect-deps",
+            "message": "useEffect/useLayoutEffect with non-empty deps — side effects don't translate to HF's seek-driven model",
+            "recommendation": "Move the side-effect work into a build step, or use the runtime interop pattern"
+          },
+          {
+            "file": "registry/remocn/rush-type/index.tsx",
+            "line": 1061,
+            "column": 3,
+            "severity": "blocker",
+            "rule": "r2hf/use-effect-deps",
+            "message": "useEffect/useLayoutEffect with non-empty deps — side effects don't translate to HF's seek-driven model",
+            "recommendation": "Move the side-effect work into a build step, or use the runtime interop pattern"
+          },
+          {
+            "file": "registry/remocn/rush-type/index.tsx",
+            "line": 1080,
+            "column": 3,
+            "severity": "blocker",
+            "rule": "r2hf/use-effect-deps",
+            "message": "useEffect/useLayoutEffect with non-empty deps — side effects don't translate to HF's seek-driven model",
+            "recommendation": "Move the side-effect work into a build step, or use the runtime interop pattern"
+          },
+          {
+            "file": "registry/remocn/rush-type/index.tsx",
+            "line": 1115,
+            "column": 3,
+            "severity": "blocker",
+            "rule": "r2hf/use-effect-deps",
+            "message": "useEffect/useLayoutEffect with non-empty deps — side effects don't translate to HF's seek-driven model",
+            "recommendation": "Move the side-effect work into a build step, or use the runtime interop pattern"
+          }
+        ]
+      },
+      "translationClass": "interop-or-native-rewrite"
+    },
+    {
+      "name": "extrude-pop",
+      "title": "Extrude Pop",
+      "description": "A flat word pops up out of the plane on a solid colored 3D body, no camera involved.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/extrude-pop/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/extrude-pop.tsx"
+        }
+      ],
+      "sourceLineCount": 114,
+      "features": [
+        "interpolate",
+        "svg",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 1,
+        "infos": 0,
+        "findings": [
+          {
+            "file": "registry/remocn/extrude-pop/index.tsx",
+            "line": 45,
+            "column": 15,
+            "severity": "warning",
+            "rule": "r2hf/use-memo",
+            "message": "useMemo — typically decorative, no HF equivalent needed",
+            "recommendation": "Drop the wrapper, compute inline"
+          }
+        ]
+      },
+      "translationClass": "manual-review"
+    },
+    {
       "name": "fade-through",
       "title": "Fade Through",
       "description": "A Material-style content transition: old fades out, new fades in with a soft delay.",
@@ -425,7 +1079,7 @@
           "target": "components/remocn/fade-through.tsx"
         }
       ],
-      "sourceLineCount": 137,
+      "sourceLineCount": 138,
       "features": [
         "interpolate",
         "font"
@@ -534,6 +1188,165 @@
         "findings": []
       },
       "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "kinetic-morph-text",
+      "title": "Kinetic Morph Text",
+      "description": "Letters lift, rotate, and softly reshape into editable phrases with sampled outline trails.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/kinetic-morph-text/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/kinetic-morph-text.tsx"
+        }
+      ],
+      "sourceLineCount": 455,
+      "features": [
+        "svg",
+        "effect",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 3,
+        "blockers": 2,
+        "warnings": 2,
+        "infos": 0,
+        "findings": [
+          {
+            "file": "registry/remocn/kinetic-morph-text/index.tsx",
+            "line": 210,
+            "column": 1,
+            "severity": "warning",
+            "rule": "r2hf/custom-hook",
+            "message": "Custom hook `useGlyphLayout` defined locally — may need manual rewrite",
+            "recommendation": "Inline the hook body if pure; bow out to runtime interop if it uses useState/useEffect"
+          },
+          {
+            "file": "registry/remocn/kinetic-morph-text/index.tsx",
+            "line": 217,
+            "column": 31,
+            "severity": "blocker",
+            "rule": "r2hf/use-state",
+            "message": "useState detected — Remotion compositions that drive animation via React state are not deterministic frame-capture targets in HyperFrames",
+            "recommendation": "Use the runtime interop pattern from PR #214 instead of attempting a translation"
+          },
+          {
+            "file": "registry/remocn/kinetic-morph-text/index.tsx",
+            "line": 220,
+            "column": 3,
+            "severity": "blocker",
+            "rule": "r2hf/use-effect-deps",
+            "message": "useEffect/useLayoutEffect with non-empty deps — side effects don't translate to HF's seek-driven model",
+            "recommendation": "Move the side-effect work into a build step, or use the runtime interop pattern"
+          },
+          {
+            "file": "registry/remocn/kinetic-morph-text/index.tsx",
+            "line": 387,
+            "column": 17,
+            "severity": "warning",
+            "rule": "r2hf/use-memo",
+            "message": "useMemo — typically decorative, no HF equivalent needed",
+            "recommendation": "Drop the wrapper, compute inline"
+          }
+        ]
+      },
+      "translationClass": "interop-or-native-rewrite"
+    },
+    {
+      "name": "kinetic-warp",
+      "title": "Kinetic Warp",
+      "description": "A coarse mesh warp bends a whole word in staccato beats, one axis per keyframe.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/kinetic-warp/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/kinetic-warp.tsx"
+        }
+      ],
+      "sourceLineCount": 287,
+      "features": [
+        "interpolate",
+        "state",
+        "effect",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 3,
+        "warnings": 3,
+        "infos": 0,
+        "findings": [
+          {
+            "file": "registry/remocn/kinetic-warp/index.tsx",
+            "line": 119,
+            "column": 37,
+            "severity": "blocker",
+            "rule": "r2hf/use-state",
+            "message": "useState detected — Remotion compositions that drive animation via React state are not deterministic frame-capture targets in HyperFrames",
+            "recommendation": "Use the runtime interop pattern from PR #214 instead of attempting a translation"
+          },
+          {
+            "file": "registry/remocn/kinetic-warp/index.tsx",
+            "line": 126,
+            "column": 3,
+            "severity": "blocker",
+            "rule": "r2hf/use-effect-deps",
+            "message": "useEffect/useLayoutEffect with non-empty deps — side effects don't translate to HF's seek-driven model",
+            "recommendation": "Move the side-effect work into a build step, or use the runtime interop pattern"
+          },
+          {
+            "file": "registry/remocn/kinetic-warp/index.tsx",
+            "line": 127,
+            "column": 20,
+            "severity": "warning",
+            "rule": "r2hf/delay-render",
+            "message": "delayRender() — HF waits on asset readiness via the Frame Adapter pattern",
+            "recommendation": "Drop the call; HF handles this transparently"
+          },
+          {
+            "file": "registry/remocn/kinetic-warp/index.tsx",
+            "line": 145,
+            "column": 18,
+            "severity": "warning",
+            "rule": "r2hf/use-memo",
+            "message": "useMemo — typically decorative, no HF equivalent needed",
+            "recommendation": "Drop the wrapper, compute inline"
+          },
+          {
+            "file": "registry/remocn/kinetic-warp/index.tsx",
+            "line": 190,
+            "column": 19,
+            "severity": "warning",
+            "rule": "r2hf/use-memo",
+            "message": "useMemo — typically decorative, no HF equivalent needed",
+            "recommendation": "Drop the wrapper, compute inline"
+          },
+          {
+            "file": "registry/remocn/kinetic-warp/index.tsx",
+            "line": 219,
+            "column": 3,
+            "severity": "blocker",
+            "rule": "r2hf/use-effect-deps",
+            "message": "useEffect/useLayoutEffect with non-empty deps — side effects don't translate to HF's seek-driven model",
+            "recommendation": "Move the side-effect work into a build step, or use the runtime interop pattern"
+          }
+        ]
+      },
+      "translationClass": "interop-or-native-rewrite"
     },
     {
       "name": "kinetic-center-build",
@@ -721,6 +1534,77 @@
         ]
       },
       "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "stretch-in",
+      "title": "Stretch In",
+      "description": "Letters fly in from off-canvas and smear horizontally on the way — a vertex-lag deformation, not a scale.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion",
+        "opentype.js"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/stretch-in/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/stretch-in.tsx"
+        }
+      ],
+      "sourceLineCount": 219,
+      "features": [
+        "interpolate",
+        "svg",
+        "effect"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 2,
+        "warnings": 2,
+        "infos": 0,
+        "findings": [
+          {
+            "file": "registry/remocn/stretch-in/index.tsx",
+            "line": 111,
+            "column": 27,
+            "severity": "blocker",
+            "rule": "r2hf/use-state",
+            "message": "useState detected — Remotion compositions that drive animation via React state are not deterministic frame-capture targets in HyperFrames",
+            "recommendation": "Use the runtime interop pattern from PR #214 instead of attempting a translation"
+          },
+          {
+            "file": "registry/remocn/stretch-in/index.tsx",
+            "line": 113,
+            "column": 3,
+            "severity": "blocker",
+            "rule": "r2hf/use-effect-deps",
+            "message": "useEffect/useLayoutEffect with non-empty deps — side effects don't translate to HF's seek-driven model",
+            "recommendation": "Move the side-effect work into a build step, or use the runtime interop pattern"
+          },
+          {
+            "file": "registry/remocn/stretch-in/index.tsx",
+            "line": 114,
+            "column": 20,
+            "severity": "warning",
+            "rule": "r2hf/delay-render",
+            "message": "delayRender() — HF waits on asset readiness via the Frame Adapter pattern",
+            "recommendation": "Drop the call; HF handles this transparently"
+          },
+          {
+            "file": "registry/remocn/stretch-in/index.tsx",
+            "line": 130,
+            "column": 19,
+            "severity": "warning",
+            "rule": "r2hf/use-memo",
+            "message": "useMemo — typically decorative, no HF equivalent needed",
+            "recommendation": "Drop the wrapper, compute inline"
+          }
+        ]
+      },
+      "translationClass": "interop-or-native-rewrite"
     },
     {
       "name": "strikethrough-replace",
@@ -2381,6 +3265,39 @@
       "translationClass": "mechanical-candidate"
     },
     {
+      "name": "gooey-morph",
+      "title": "Gooey Morph",
+      "description": "Bars fly in Tetris-style, land as a row, and melt into a word through a gooey blur-and-threshold morph.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/gooey-morph/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/gooey-morph.tsx"
+        }
+      ],
+      "sourceLineCount": 253,
+      "features": [
+        "interpolate",
+        "svg",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
       "name": "grain-dissolve",
       "title": "Grain Dissolve",
       "description": "A grain-gradient shader transition that disintegrates the outgoing scene into soft grainy shapes and condenses the next scene out of the noise.",
@@ -2796,86 +3713,9 @@
           "target": "components/remocn/terminal-cursor-zoom.tsx"
         }
       ],
-      "sourceLineCount": 97,
+      "sourceLineCount": 98,
       "features": [
         "interpolate"
-      ],
-      "lint": {
-        "files_scanned": 2,
-        "blockers": 0,
-        "warnings": 0,
-        "infos": 0,
-        "findings": []
-      },
-      "translationClass": "mechanical-candidate"
-    },
-    {
-      "name": "progress-steps",
-      "title": "Progress Steps",
-      "description": "Multi-step pipeline with sequentially activating nodes and filling lines.",
-      "type": "registry:component",
-      "family": "core",
-      "visual": true,
-      "dependencies": [
-        "remotion"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "registry/remocn/progress-steps/index.tsx",
-          "type": "registry:component",
-          "target": "components/remocn/progress-steps.tsx"
-        }
-      ],
-      "sourceLineCount": 205,
-      "features": [
-        "spring",
-        "interpolate",
-        "svg",
-        "font"
-      ],
-      "lint": {
-        "files_scanned": 2,
-        "blockers": 0,
-        "warnings": 0,
-        "infos": 1,
-        "findings": [
-          {
-            "file": "registry/remocn/progress-steps/index.tsx",
-            "line": 124,
-            "column": 24,
-            "severity": "info",
-            "rule": "r2hf/interpolate-colors",
-            "message": "interpolateColors() — translate to a GSAP color tween",
-            "recommendation": "See references/timing.md for the GSAP equivalent"
-          }
-        ]
-      },
-      "translationClass": "mechanical-candidate"
-    },
-    {
-      "name": "data-flow-pipes",
-      "title": "Data Flow Pipes",
-      "description": "Glowing data packets travel along SVG bezier pipes between system nodes, leaving fading trails.",
-      "type": "registry:component",
-      "family": "core",
-      "visual": true,
-      "dependencies": [
-        "remotion"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "registry/remocn/data-flow-pipes/index.tsx",
-          "type": "registry:component",
-          "target": "components/remocn/data-flow-pipes.tsx"
-        }
-      ],
-      "sourceLineCount": 241,
-      "features": [
-        "interpolate",
-        "svg",
-        "font"
       ],
       "lint": {
         "files_scanned": 2,
@@ -2939,7 +3779,7 @@
           "target": "components/remocn/glass-code-walk.tsx"
         }
       ],
-      "sourceLineCount": 130,
+      "sourceLineCount": 131,
       "features": [
         "interpolate"
       ],
@@ -2972,6 +3812,39 @@
       ],
       "sourceLineCount": 146,
       "features": [
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "perspective-squeeze",
+      "title": "Perspective Squeeze",
+      "description": "Two lines of heavy type endlessly trade height while corner-pinned perspective bends the flat stack into receding planes.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/perspective-squeeze/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/perspective-squeeze.tsx"
+        }
+      ],
+      "sourceLineCount": 260,
+      "features": [
+        "interpolate",
+        "svg",
         "font"
       ],
       "lint": {
@@ -3103,7 +3976,7 @@
           "target": "components/remocn/github-sponsors.tsx"
         }
       ],
-      "sourceLineCount": 566,
+      "sourceLineCount": 568,
       "features": [
         "interpolate",
         "sequence",
@@ -3162,7 +4035,7 @@
           "target": "components/remocn/github-stars.tsx"
         }
       ],
-      "sourceLineCount": 1198,
+      "sourceLineCount": 1210,
       "features": [
         "interpolate",
         "svg",
@@ -3178,7 +4051,7 @@
         "findings": [
           {
             "file": "registry/remocn/github-stars/index.tsx",
-            "line": 769,
+            "line": 780,
             "column": 33,
             "severity": "blocker",
             "rule": "r2hf/use-state",
@@ -3187,7 +4060,7 @@
           },
           {
             "file": "registry/remocn/github-stars/index.tsx",
-            "line": 960,
+            "line": 971,
             "column": 16,
             "severity": "warning",
             "rule": "r2hf/use-memo",
@@ -3196,7 +4069,7 @@
           },
           {
             "file": "registry/remocn/github-stars/index.tsx",
-            "line": 979,
+            "line": 990,
             "column": 25,
             "severity": "warning",
             "rule": "r2hf/use-memo",
@@ -3295,7 +4168,7 @@
           "target": "components/remocn/x-follow-card.tsx"
         }
       ],
-      "sourceLineCount": 866,
+      "sourceLineCount": 869,
       "features": [
         "spring",
         "interpolate",
@@ -3353,7 +4226,7 @@
           "target": "components/remocn/x-followers-overview.tsx"
         }
       ],
-      "sourceLineCount": 554,
+      "sourceLineCount": 556,
       "features": [
         "spring",
         "interpolate",
@@ -3403,7 +4276,7 @@
           "target": "components/remocn/claude-chat.tsx"
         }
       ],
-      "sourceLineCount": 433,
+      "sourceLineCount": 435,
       "features": [
         "spring",
         "interpolate",
@@ -3441,7 +4314,7 @@
           "target": "components/remocn/chat-gpt.tsx"
         }
       ],
-      "sourceLineCount": 518,
+      "sourceLineCount": 520,
       "features": [
         "spring",
         "interpolate",
@@ -3479,7 +4352,7 @@
           "target": "components/remocn/v0.tsx"
         }
       ],
-      "sourceLineCount": 425,
+      "sourceLineCount": 427,
       "features": [
         "spring",
         "interpolate",
@@ -3517,7 +4390,7 @@
           "target": "components/remocn/claude-code.tsx"
         }
       ],
-      "sourceLineCount": 444,
+      "sourceLineCount": 446,
       "features": [
         "spring",
         "interpolate",
@@ -3555,7 +4428,7 @@
           "target": "components/remocn/opencode.tsx"
         }
       ],
-      "sourceLineCount": 278,
+      "sourceLineCount": 280,
       "features": [
         "spring",
         "interpolate",
@@ -3568,6 +4441,82 @@
         "warnings": 0,
         "infos": 0,
         "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "chromatic-wave",
+      "title": "Chromatic Wave",
+      "description": "A soft wave travels down through the type; where it crosses, the letters ripple and split into RGB fringes.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/chromatic-wave/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/chromatic-wave.tsx"
+        }
+      ],
+      "sourceLineCount": 307,
+      "features": [
+        "interpolate",
+        "svg",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "radial-burst",
+      "title": "Radial Burst",
+      "description": "Sculptural ribbons twist into a tilted ring and sweep outward through contour echoes for an expressive product introduction.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/radial-burst/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/radial-burst.tsx"
+        }
+      ],
+      "sourceLineCount": 407,
+      "features": [
+        "spring",
+        "interpolate",
+        "svg"
+      ],
+      "lint": {
+        "files_scanned": 3,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 1,
+        "findings": [
+          {
+            "file": "registry/remocn/radial-burst/index.tsx",
+            "line": 304,
+            "column": 17,
+            "severity": "info",
+            "rule": "r2hf/interpolate-colors",
+            "message": "interpolateColors() — translate to a GSAP color tween",
+            "recommendation": "See references/timing.md for the GSAP equivalent"
+          }
+        ]
       },
       "translationClass": "mechanical-candidate"
     },
@@ -3589,7 +4538,7 @@
           "target": "components/remocn/confetti.tsx"
         }
       ],
-      "sourceLineCount": 165,
+      "sourceLineCount": 167,
       "features": [
         "interpolate"
       ],
@@ -3651,12 +4600,45 @@
           "target": "components/remocn/drift.tsx"
         }
       ],
-      "sourceLineCount": 26,
+      "sourceLineCount": 22,
       "features": [
         "interpolate"
       ],
       "lint": {
         "files_scanned": 2,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "stage",
+      "title": "Stage",
+      "description": "Place a screenshot, recording, or long page on a perspective studio plane and direct an integrated camera across it with timeline keyframes.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [
+        "@remocn/scene-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/remocn/stage/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/stage.tsx"
+        }
+      ],
+      "sourceLineCount": 323,
+      "features": [
+        "interpolate"
+      ],
+      "lint": {
+        "files_scanned": 3,
         "blockers": 0,
         "warnings": 0,
         "infos": 0,
@@ -3682,7 +4664,7 @@
           "target": "components/remocn/logo-enter.tsx"
         }
       ],
-      "sourceLineCount": 156,
+      "sourceLineCount": 155,
       "features": [
         "spring",
         "interpolate",
@@ -3850,7 +4832,7 @@
           "target": "components/remocn/paper-sticker.tsx"
         }
       ],
-      "sourceLineCount": 60,
+      "sourceLineCount": 62,
       "features": [],
       "lint": {
         "files_scanned": 2,
@@ -3914,7 +4896,7 @@
           "target": "components/remocn/hand-count.tsx"
         }
       ],
-      "sourceLineCount": 193,
+      "sourceLineCount": 194,
       "features": [
         "font"
       ],
@@ -3976,7 +4958,7 @@
           "target": "components/remocn/crumple-toss.tsx"
         }
       ],
-      "sourceLineCount": 367,
+      "sourceLineCount": 371,
       "features": [],
       "lint": {
         "files_scanned": 3,
@@ -4074,7 +5056,7 @@
           "target": "components/remocn/page-turn.tsx"
         }
       ],
-      "sourceLineCount": 64,
+      "sourceLineCount": 65,
       "features": [
         "transition"
       ],
@@ -5332,6 +6314,103 @@
       "translationClass": "mechanical-candidate"
     },
     {
+      "name": "search-reveal",
+      "title": "Search Reveal",
+      "description": "Expanding construction circles snap into a search pill, type editable text, and reveal an abstract graphic panel.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/search-reveal/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/search-reveal.tsx"
+        }
+      ],
+      "sourceLineCount": 370,
+      "features": [
+        "interpolate",
+        "svg",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 3,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "cursor-gravity",
+      "title": "Cursor Gravity",
+      "description": "A rounded triangular cursor tugs a button out of the screen edge with pulsed elastic resistance.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/cursor-gravity/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/cursor-gravity.tsx"
+        }
+      ],
+      "sourceLineCount": 295,
+      "features": [
+        "svg",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 3,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
+      "name": "type-fossil",
+      "title": "Type Fossil",
+      "description": "A readable word carries layers of fine contours, revises itself, then compresses into a clean typographic imprint.",
+      "type": "registry:component",
+      "family": "core",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/type-fossil/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/type-fossil.tsx"
+        }
+      ],
+      "sourceLineCount": 242,
+      "features": [
+        "svg",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 3,
+        "blockers": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": []
+      },
+      "translationClass": "mechanical-candidate"
+    },
+    {
       "name": "remocn-ui",
       "title": "remocn UI Core",
       "description": "Shared timeline-fold hook, theme context, and color math for remocn UI primitives.",
@@ -5997,7 +7076,7 @@
           "target": "components/remocn/use-blur-in-transition.ts"
         }
       ],
-      "sourceLineCount": 140,
+      "sourceLineCount": 141,
       "features": [],
       "lint": {
         "files_scanned": 5,
@@ -6143,6 +7222,55 @@
             "severity": "warning",
             "rule": "r2hf/custom-hook",
             "message": "Custom hook `useSelectTransition` defined locally — may need manual rewrite",
+            "recommendation": "Inline the hook body if pure; bow out to runtime interop if it uses useState/useEffect"
+          }
+        ]
+      },
+      "translationClass": "manual-review"
+    },
+    {
+      "name": "select-menu",
+      "title": "UI Select Menu",
+      "description": "A vertical option list where exactly one row is highlighted; the highlight bar and left accent slide smoothly between rows. Fully controlled via selectedIndex/state or useSelectMenuTransition.",
+      "type": "registry:component",
+      "family": "ui",
+      "visual": true,
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [
+        "@remocn/remocn-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/remocn-ui/select-menu/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/select-menu.tsx"
+        },
+        {
+          "path": "registry/remocn-ui/select-menu/use-select-menu-transition.ts",
+          "type": "registry:component",
+          "target": "components/remocn/use-select-menu-transition.ts"
+        }
+      ],
+      "sourceLineCount": 382,
+      "features": [
+        "svg",
+        "font"
+      ],
+      "lint": {
+        "files_scanned": 4,
+        "blockers": 0,
+        "warnings": 1,
+        "infos": 0,
+        "findings": [
+          {
+            "file": "registry/remocn-ui/select-menu/use-select-menu-transition.ts",
+            "line": 88,
+            "column": 1,
+            "severity": "warning",
+            "rule": "r2hf/custom-hook",
+            "message": "Custom hook `useSelectMenuTransition` defined locally — may need manual rewrite",
             "recommendation": "Inline the hook body if pure; bow out to runtime interop if it uses useState/useEffect"
           }
         ]
@@ -6321,7 +7449,7 @@
           "target": "components/remocn/use-cursor-path.ts"
         }
       ],
-      "sourceLineCount": 247,
+      "sourceLineCount": 250,
       "features": [
         "svg"
       ],

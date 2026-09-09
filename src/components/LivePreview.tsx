@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { RegistryItem } from "../catalog";
 import { buildPreviewDocument, type CustomValues } from "../lib/customization";
 
@@ -14,35 +14,90 @@ type PreviewTimeline = {
   restart: () => void;
 };
 
+type PreviewWindow = Window & {
+  __timelines?: Record<string, PreviewTimeline>;
+  __hyfrmeSyncPreviewMedia?: () => void;
+};
+
+function supportsHtmlInCanvas() {
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("2d");
+  return Boolean(
+    context &&
+    "drawElementImage" in context &&
+    typeof context.drawElementImage === "function" &&
+    "requestPaint" in canvas &&
+    typeof canvas.requestPaint === "function" &&
+    "captureElementImage" in canvas &&
+    typeof canvas.captureElementImage === "function" &&
+    "transferControlToOffscreen" in canvas,
+  );
+}
+
 export function LivePreview({ item, source, values }: LivePreviewProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const isIcon = item.tags.includes("icon");
+  const rendered = useMemo(
+    () => item.tags.includes("html-in-canvas") && !supportsHtmlInCanvas(),
+    [item],
+  );
   const document = useMemo(
-    () => buildPreviewDocument(source, item, values, isIcon),
-    [isIcon, item, source, values],
+    () => (rendered ? "" : buildPreviewDocument(source, item, values, isIcon)),
+    [isIcon, item, source, values, rendered],
   );
 
-  const timeline = () => {
-    const previewWindow = frameRef.current?.contentWindow as
-      | (Window & {
-          __timelines?: Record<string, PreviewTimeline>;
-        })
-      | null;
-    return previewWindow?.__timelines?.[item.name];
-  };
+  useEffect(() => {
+    setError(null);
+    const receiveError = (event: MessageEvent) => {
+      if (event.source !== frameRef.current?.contentWindow) return;
+      if (
+        event.data?.type === "hyfrme-preview-error" &&
+        typeof event.data.message === "string"
+      ) {
+        setError(event.data.message);
+      }
+    };
+    window.addEventListener("message", receiveError);
+    return () => window.removeEventListener("message", receiveError);
+  }, [document, item.name]);
+
+  const previewWindow = () =>
+    frameRef.current?.contentWindow as PreviewWindow | null;
+  const timeline = () => previewWindow()?.__timelines?.[item.name];
 
   const togglePlayback = () => {
+    setError(null);
+    if (videoRef.current) {
+      if (videoRef.current.paused) {
+        void videoRef.current
+          .play()
+          .catch((error: Error) => setError(error.message));
+      } else videoRef.current.pause();
+      return;
+    }
     const currentTimeline = timeline();
     if (!currentTimeline) return;
     if (paused) currentTimeline.play();
     else currentTimeline.pause();
+    previewWindow()?.__hyfrmeSyncPreviewMedia?.();
     setPaused((current) => !current);
   };
 
   const replay = () => {
+    setError(null);
+    if (videoRef.current) {
+      videoRef.current.currentTime = 0;
+      void videoRef.current
+        .play()
+        .catch((error: Error) => setError(error.message));
+      return;
+    }
     timeline()?.restart();
+    previewWindow()?.__hyfrmeSyncPreviewMedia?.();
     setPaused(false);
   };
 
@@ -54,17 +109,45 @@ export function LivePreview({ item, source, values }: LivePreviewProps) {
     <div
       ref={containerRef}
       className={`live-preview${isIcon ? " is-icon" : ""}`}
+      data-component-slug={item.name}
     >
-      <iframe
-        ref={frameRef}
-        title={`${item.title} customized preview`}
-        srcDoc={document}
-        sandbox="allow-scripts allow-same-origin"
-        onLoad={() => setPaused(false)}
-      />
+      {rendered ? (
+        <video
+          ref={videoRef}
+          aria-label={`${item.title} rendered preview with default settings`}
+          src={`/previews/${item.name}/hyperframes.mp4`}
+          autoPlay
+          loop
+          muted
+          playsInline
+          onPlay={() => setPaused(false)}
+          onPause={() => setPaused(true)}
+          onError={() => setError("Unable to load rendered preview.")}
+        />
+      ) : (
+        <iframe
+          ref={frameRef}
+          title={`${item.title} customized preview`}
+          srcDoc={document}
+          sandbox="allow-scripts allow-same-origin"
+          onLoad={() => setPaused(false)}
+        />
+      )}
       <span className="live-indicator">
-        <span aria-hidden="true" /> Live preview
+        <span aria-hidden="true" />{" "}
+        {rendered ? "Rendered preview" : "Live preview"}
       </span>
+      {rendered && !error ? (
+        <p className="preview-notice">
+          This browser cannot preview this effect live. Showing default
+          settings.
+        </p>
+      ) : null}
+      {error ? (
+        <div className="preview-error" role="alert">
+          {error}
+        </div>
+      ) : null}
       <div className="preview-controls">
         <button type="button" onClick={togglePlayback}>
           <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
