@@ -50,3 +50,23 @@ The 16 components requiring HTML-in-canvas display their verified default
 HyperFrames render in ordinary Chrome. The audit checked playback, pausing,
 resumption through Replay, and the default-settings notice. It does not claim
 live customization or new browser SSIM measurements for these fallbacks.
+
+## Repairs verified during this audit
+
+- Corrected packaged image paths in Reel and four social components, plus
+  mislabeled fonts in affected chat and social blocks. The eight repaired
+  Remocn ports pass 1,525 full-frame comparisons and exact alpha.
+- Added lossless video color metadata for three Snapcn blocks. All 1,200 decoded
+  source-video RGB frames remain unchanged, and native browser colors now match
+  the reference. All 39 Snapcn previews pass the browser checks above.
+- Preserved Stage's custom image control across the updated source pin. Its 300
+  default frames pass SSIM and exact alpha, and custom images work in the browser
+  and an actual CLI installation.
+- Corrected showcase fonts and a one-frame clock error, and removed shadcn's
+  unavailable avatar request while preserving its initials fallback. All six
+  films pass the full HyperFrames check and 7,058 frame comparisons.
+
+Additional browser checks cover visible autoplay errors, recovery through a
+trusted Replay click, cached media failures on repeated page loads, and custom
+relative image/video paths. Error messages reach the parent page without an
+uncaught exception; corrected media requests load and advance.

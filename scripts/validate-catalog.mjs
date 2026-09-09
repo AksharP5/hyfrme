@@ -1,5 +1,6 @@
 import { access, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { build } from "esbuild";
 
 const root = resolve(import.meta.dirname, "..");
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
@@ -12,9 +13,46 @@ const ensure = async (path, label) => {
 };
 
 const registry = await readJson(resolve(root, "registry", "registry.json"));
+const upstreamInventory = await readJson(
+  resolve(root, "catalog", "upstream-inventory.json"),
+);
+const htmlInCanvasItems = new Set(
+  upstreamInventory.items
+    .filter(
+      (item) =>
+        item.visual === true &&
+        item.registryDependencies?.includes("@remocn/canvas-presentation"),
+    )
+    .map((item) => item.name),
+);
 
 if (!Array.isArray(registry.items) || registry.items.length === 0) {
   throw new Error("registry/registry.json must contain at least one item");
+}
+
+const [{ text: catalogModuleSource }] = (
+  await build({
+    entryPoints: [resolve(root, "src", "catalog.ts")],
+    bundle: true,
+    format: "esm",
+    platform: "node",
+    write: false,
+  })
+).outputFiles;
+const catalogModule = await import(
+  `data:text/javascript;base64,${Buffer.from(catalogModuleSource).toString("base64")}`
+);
+const unclassifiedTypography = catalogModule.catalog
+  .filter((entry) => entry.item.tags.includes("typography"))
+  .filter(
+    (entry) => catalogModule.taxonomyFor(entry)?.section.id !== "typography",
+  )
+  .map((entry) => entry.item.name);
+
+if (unclassifiedTypography.length > 0) {
+  throw new Error(
+    `Typography ports must be assigned to the Typography taxonomy: ${unclassifiedTypography.join(", ")}`,
+  );
 }
 
 for (const item of registry.items) {
@@ -31,6 +69,15 @@ for (const item of registry.items) {
   if (manifest.name !== item.name) {
     throw new Error(
       `${item.name}: registry item name does not match catalog name`,
+    );
+  }
+
+  if (
+    manifest.tags?.includes("html-in-canvas") !==
+    htmlInCanvasItems.has(item.name)
+  ) {
+    throw new Error(
+      `${item.name}: html-in-canvas tag must match its Remocn canvas-presentation dependency`,
     );
   }
 

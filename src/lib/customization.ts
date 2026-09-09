@@ -160,10 +160,10 @@ export function buildUsageSnippet(
 }
 
 function registryFileUrl(name: string, path: string) {
-  return `/registry/blocks/${encodeURIComponent(name)}/${path
-    .split("/")
-    .map(encodeURIComponent)
-    .join("/")}`;
+  return new URL(
+    `/registry/blocks/${encodeURIComponent(name)}/${path.split("/").map(encodeURIComponent).join("/")}`,
+    window.location.origin,
+  ).href;
 }
 
 function rewriteAssetPaths(source: string, item: RegistryItem) {
@@ -246,10 +246,13 @@ window.addEventListener("load", () => {
           if (!tracked.has(media)) {
             tracked.add(media);
             media.addEventListener("loadedmetadata", () => syncMedia(true));
-            media.addEventListener("error", () => {
+            const mediaError = () => {
+              if (failed.has(media)) return;
               failed.add(media);
-              previewError(new Error("Unable to load media: " + media.currentSrc));
-            });
+              previewError(new Error("Unable to load media: " + (media.currentSrc || media.src)));
+            };
+            media.addEventListener("error", mediaError);
+            if (media.error) mediaError();
           }
           if (failed.has(media) || media.readyState === 0) continue;
           const start = Number(media.dataset.start || 0);

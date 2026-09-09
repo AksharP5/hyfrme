@@ -13,13 +13,33 @@ const iconNames = new Set(iconFixtures.map((entry) => entry.slug));
 const representativeTimes = new Map([
   ["displacement", 1.2],
   ["ember-burn", 1.33],
+  ["fog-rise", 1.5],
   ["glitch-cut", 1.3],
   ["grid-wave", 1.4],
+  ["outline-fill-track-text", 1.5],
   ["particle-dissolve", 1.4],
+  ["rush-type", 1.1],
+  ["shadow-sweep-text", 0.83],
+  ["sheen-slide-in", 0.8],
   ["slide-swap", 5.8],
   ["spring-settle", 5.8],
+  ["stage", 5],
   ["tv-power-off", 1.2],
+  ["typed-split-wipe", 1.5],
+  ["zoom-words", 0.8],
 ]);
+const onlyIndex = process.argv.indexOf("--only");
+const only =
+  onlyIndex === -1 ? null : new Set(process.argv[onlyIndex + 1].split(","));
+const items = only
+  ? registry.items.filter((item) => only.has(item.name))
+  : registry.items;
+
+if (only && items.length !== only.size) {
+  throw new Error(
+    `Expected ${only.size} registry items, found ${items.length}`,
+  );
+}
 
 const run = (args) =>
   new Promise((accept, reject) => {
@@ -32,7 +52,7 @@ const run = (args) =>
     );
   });
 
-for (const [index, item] of registry.items.entries()) {
+for (const [index, item] of items.entries()) {
   const previewDirectory = resolve(root, "public", "previews", item.name);
   const representativeTime = representativeTimes.get(item.name);
   await mkdir(previewDirectory, { recursive: true });
@@ -53,7 +73,7 @@ for (const [index, item] of registry.items.entries()) {
     "1",
     resolve(previewDirectory, "thumbnail.png"),
   ]);
-  process.stdout.write(`\rThumbnails ${index + 1}/${registry.items.length}`);
+  process.stdout.write(`\rThumbnails ${index + 1}/${items.length}`);
 }
 
 process.stdout.write("\n");

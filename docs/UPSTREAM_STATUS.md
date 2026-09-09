@@ -21,7 +21,7 @@ authored registry manifests and the official Remotion-to-HyperFrames source lint
 - 46/46 UI primitive ports published.
 - 1/1 standalone visual ports published (`soft-blur-in`).
 - 0 visual items remain.
-- 2 local-only registry items.
+- 0 local-only registry items.
 
 | Translation class | Count |
 | --- | ---: |

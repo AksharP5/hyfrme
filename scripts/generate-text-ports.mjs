@@ -29,6 +29,8 @@ await copyFile(
   resolve(root, "fixtures/remocn/stage-example.tsx"),
   resolve(upstream, "components/docs/examples/hyfrme-stage-example.tsx"),
 );
+const asciiRenderWrapperPath = resolve(upstream, "components/docs/examples/hyfrme-ascii-render-example.tsx");
+await copyFile(resolve(root, "fixtures/remocn/ascii-render-example.tsx"), asciiRenderWrapperPath);
 const upstreamRegistry = await readRemocnRegistry(upstream);
 const upstreamCommit = execFileSync(
   "git",
@@ -100,7 +102,6 @@ const coreNames = [
   "stage",
   "search-reveal",
   "chat-to-preview-layout",
-  "data-flow-pipes",
   "perspective-marquee",
   "live-code-compilation",
   "infinite-bento-pan",
@@ -111,7 +112,6 @@ const coreNames = [
   "glass-code-walk",
   "animated-line-chart",
   "animated-bar-chart",
-  "progress-steps",
   "simulated-cursor",
   "logo-enter",
   "ecosystem-constellation",
@@ -491,8 +491,11 @@ const sceneOverrides = {
     componentName: "ParticleDissolveExampleScene",
   },
   "ascii-render": {
-    source: "components/docs/examples/ascii-render-example.tsx",
-    componentName: "AsciiRenderExampleScene",
+    source: "components/docs/examples/hyfrme-ascii-render-example.tsx",
+    originEntry: "components/docs/examples/ascii-render-recipes.tsx",
+    originComponentName: "AsciiResolveExampleScene",
+    componentName: "HyfrmeAsciiRenderExampleScene",
+    durationInFrames: 96,
   },
   "camera-lens": {
     source: "components/docs/examples/camera-lens-example.tsx",

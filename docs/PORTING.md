@@ -148,8 +148,8 @@ The original 45 UI primitives and flows are verified.
 
 The audited Remocn inventory at
 `5a5f3a7d2524c01d050e20bfb8859c93f2b3f663` contains 297 public visual components.
-The catalog also retains the previously verified `progress-steps` and
-`data-flow-pipes` ports, which upstream removed. The six helper entries,
+The deprecated `progress-steps` and `data-flow-pipes` ports are removed.
+The six helper entries,
 `brush`, `canvas-presentation`, `icons-core`, `remocn-ui`, `scene-motion`, and
 `stop-motion`, do not become catalog blocks.
 
@@ -220,8 +220,8 @@ its transparent output, with a black website preview behind its white text.
 
 All 39 pinned Snapcn visual components are verified across 5,744 frames. The
 frame-weighted mean SSIM is 0.998594; every component averages at least 0.990681,
-and the lowest individual frame scores 0.957827. Together with the 299 Remocn
-ports, the catalog contains 338 components.
+and the lowest individual frame scores 0.957827. Together with the 297 Remocn
+ports, the catalog contains 336 components.
 
 Thirty-three Snapcn blocks pass the full HyperFrames check. Answer Highlight,
 Announce Title, Logo Drift, Follower Rush, Roster Grant, and Wordmark Cut retain narrowly reviewed findings

@@ -268,12 +268,12 @@ const componentTaxonomy: CatalogTaxonomySection[] = [
       {
         id: "data-system",
         label: "Data & System",
-        slugs: ["animated-line-chart", "animated-bar-chart", "data-flow-pipes"],
+        slugs: ["animated-line-chart", "animated-bar-chart"],
       },
       {
         id: "workflows",
         label: "Workflows",
-        slugs: ["progress-steps", "snapcn-status-cycle"],
+        slugs: ["snapcn-status-cycle"],
       },
       {
         id: "paper-scrapbook",
