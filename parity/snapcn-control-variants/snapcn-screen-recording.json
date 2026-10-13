@@ -1,0 +1,86 @@
+{
+  "slug": "snapcn-screen-recording",
+  "origin": {
+    "repository": "https://github.com/snapcndev/snapcn",
+    "commit": "afce9f0aa8c9d464409efd1e4d4f227ca4809c04",
+    "source": "registry/snap-cn/screen-recording/index.tsx",
+    "config": "registry/snap-cn/screen-recording/config.ts",
+    "license": "MIT",
+    "entry": "registry/snap-cn/screen-recording/index.tsx"
+  },
+  "fixture": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "durationInFrames": 80,
+    "props": {
+      "src": "https://media.snapcn.dev/demos/answer-stream.mp4",
+      "cropTop": 0,
+      "cropRight": 0,
+      "cropBottom": 0,
+      "cropLeft": 0,
+      "fit": "cover",
+      "backdropColor": "#faf9f6",
+      "entrance": "fade",
+      "radius": 0,
+      "trimBefore": 15,
+      "audio": false,
+      "speed": 1.5
+    },
+    "background": "transparent"
+  },
+  "classification": "compiled-source-port",
+  "measurement": "lossless-png",
+  "status": "failed",
+  "fingerprint": "6ab55d51e8ef5a69ae6abb1beb66e0ef930cc7b6b7311ee4ea881126d14a4f61",
+  "thresholds": {
+    "meanSsim": 0.99,
+    "minSsim": 0.95
+  },
+  "result": {
+    "frameCount": 80,
+    "meanSsim": 0.8860013375000001,
+    "minSsim": 0.776854,
+    "p05Ssim": 0.786367,
+    "p95Ssim": 0.999999,
+    "alpha": {
+      "frameCount": 80,
+      "mismatchedFrames": [],
+      "pass": true
+    },
+    "pass": false
+  },
+  "checks": {
+    "hyperframes": "full check passed; strict render passed",
+    "hyperframesVersion": "0.8.99",
+    "remotionVersion": "4.0.473",
+    "browserVersion": "Google Chrome for Testing 152.0.7977.42",
+    "browserGpuRequestedMode": "hardware",
+    "browserGpuProbes": {
+      "render": {
+        "logSha256": "fda27d2c030d4f9c07cdfcff2f01063a29c0a076c191d63d931aa0dd059cdd56",
+        "observations": [
+          {
+            "mode": "hardware",
+            "detail": "WebGL renderer vendor=\"Google Inc. (NVIDIA Corporation)\" renderer=\"ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 5060/PCIe/SSE2, OpenGL ES 3.2)\""
+          }
+        ]
+      }
+    },
+    "captureBackend": "unobserved",
+    "referenceGl": "angle-egl",
+    "installedThroughCli": true
+  },
+  "artifacts": {
+    "referenceVideo": "parity/snapcn-control-variants/previews/snapcn-screen-recording/reference.mp4",
+    "hyperframesVideo": "parity/snapcn-control-variants/previews/snapcn-screen-recording/hyperframes.mp4",
+    "thumbnail": "parity/snapcn-control-variants/previews/snapcn-screen-recording/thumbnail.png",
+    "summary": "parity/snapcn-control-variants/snapcn-screen-recording-diff/summary.json",
+    "perFrameSsim": "parity/snapcn-control-variants/snapcn-screen-recording-diff/ssim.log",
+    "hyperframesCheck": "parity/snapcn-control-variants/snapcn-screen-recording-diff/hyperframes-check.log",
+    "hyperframesRender": "parity/snapcn-control-variants/snapcn-screen-recording-diff/hyperframes-render.log",
+    "worstFrame": "parity/snapcn-control-variants/snapcn-screen-recording-diff/worst-frame.png",
+    "referenceAlpha": "parity/snapcn-control-variants/snapcn-screen-recording-diff/reference-alpha.framemd5",
+    "hyperframesAlpha": "parity/snapcn-control-variants/snapcn-screen-recording-diff/hyperframes-alpha.framemd5"
+  }
+}

@@ -2,7 +2,7 @@
   "slug": "snapcn-screen-recording",
   "origin": {
     "repository": "https://github.com/snapcndev/snapcn",
-    "commit": "353803b506dba0cb7ca13bb45b0d099690400815",
+    "commit": "afce9f0aa8c9d464409efd1e4d4f227ca4809c04",
     "source": "registry/snap-cn/screen-recording/index.tsx",
     "config": "registry/snap-cn/screen-recording/config.ts",
     "license": "MIT",
@@ -14,7 +14,7 @@
     "fps": 30,
     "durationInFrames": 139,
     "props": {
-      "src": "/demos/answer-stream.mp4",
+      "src": "https://media.snapcn.dev/demos/answer-stream.mp4",
       "cropTop": 0,
       "cropRight": 0,
       "cropBottom": 0,
@@ -32,15 +32,15 @@
   "classification": "compiled-source-port",
   "measurement": "lossless-png",
   "status": "verified",
-  "fingerprint": "6852733c672ff91a35ca5d6e60caf3f01a123943801d09d8c7ebb376f09f192b",
+  "fingerprint": "0e59fcfe4ecfe8133795b6ea28f458229e3b81b0a6cab596469a1181f5b92a8b",
   "thresholds": {
     "meanSsim": 0.99,
     "minSsim": 0.95
   },
   "result": {
     "frameCount": 139,
-    "meanSsim": 0.9999990647482015,
-    "minSsim": 0.999947,
+    "meanSsim": 0.9999992230215828,
+    "minSsim": 0.99995,
     "p05Ssim": 0.999998,
     "p95Ssim": 1,
     "alpha": {
@@ -55,7 +55,19 @@
     "hyperframesVersion": "0.8.99",
     "remotionVersion": "4.0.473",
     "browserVersion": "Google Chrome for Testing 152.0.7977.42",
-    "browserGpuMode": "hardware",
+    "browserGpuRequestedMode": "hardware",
+    "browserGpuProbes": {
+      "render": {
+        "logSha256": "875dd109886a0512a3d795405bb2b5e8791702398297911e32ee5125b589f0ea",
+        "observations": [
+          {
+            "mode": "hardware",
+            "detail": "WebGL renderer vendor=\"Google Inc. (NVIDIA Corporation)\" renderer=\"ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 5060/PCIe/SSE2, OpenGL ES 3.2)\""
+          }
+        ]
+      }
+    },
+    "captureBackend": "unobserved",
     "referenceGl": "angle-egl",
     "installedThroughCli": true
   },
@@ -66,6 +78,7 @@
     "summary": "parity/snapcn-screen-recording-diff/summary.json",
     "perFrameSsim": "parity/snapcn-screen-recording-diff/ssim.log",
     "hyperframesCheck": "parity/snapcn-screen-recording-diff/hyperframes-check.log",
+    "hyperframesRender": "parity/snapcn-screen-recording-diff/hyperframes-render.log",
     "worstFrame": "parity/snapcn-screen-recording-diff/worst-frame.png",
     "referenceAlpha": "parity/snapcn-screen-recording-diff/reference-alpha.framemd5",
     "hyperframesAlpha": "parity/snapcn-screen-recording-diff/hyperframes-alpha.framemd5"
