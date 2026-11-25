@@ -1,0 +1,146 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hfr-loading {
+  min-height: 100vh;
+}
+
+/* Direction switcher. Neutral on purpose so it sits on any design. */
+
+.hfr-switch {
+  position: fixed;
+  z-index: 2147483000;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 999px;
+  background: rgb(18 18 20 / 0.82);
+  box-shadow:
+    0 10px 30px rgb(0 0 0 / 0.28),
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
+  color: #f4f4f5;
+  font:
+    500 12px/1 ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  letter-spacing: 0;
+  backdrop-filter: blur(14px) saturate(1.4);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.hfr-switch a,
+.hfr-switch button {
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(244 244 245 / 0.72);
+  font: inherit;
+  white-space: nowrap;
+}
+
+.hfr-switch a:hover,
+.hfr-switch button:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+
+.hfr-switch a[aria-current="page"] {
+  background: #f4f4f5;
+  color: #111;
+}
+
+.hfr-switch a:focus-visible,
+.hfr-switch button:focus-visible {
+  outline: 2px solid #8ab4ff;
+  outline-offset: 1px;
+}
+
+.hfr-switch-number {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.55;
+}
+
+.hfr-switch-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.hfr-switch-list {
+  display: contents;
+}
+
+.hfr-switch[data-collapsed="true"] .hfr-switch-list {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .hfr-switch-name {
+    display: none;
+  }
+  .hfr-switch a[aria-current="page"] .hfr-switch-name {
+    display: inline;
+  }
+}

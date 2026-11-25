@@ -127,6 +127,14 @@ font from Google Fonts. Caveat is licensed under the SIL Open Font License,
 Version 1.1. Its complete terms are preserved at
 `assets/fonts/Caveat-OFL.txt` and install with each block that uses it.
 
+## Website redesign prototype fonts
+
+The redesign prototypes at `/redesign/` serve unmodified copies of Geist,
+Geist Mono, JetBrains Mono, Anton, Instrument Serif, Inter Tight, Passion One,
+Outfit, Caveat, and Space Grotesk. Each is licensed under the SIL Open Font
+License, Version 1.1, and its complete terms sit beside the font file in
+`public/redesign/fonts/`.
+
 ## date-fns
 
 The `github-stars` runtime bundles date-fns 4.1.0 under the MIT License.

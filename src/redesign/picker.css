@@ -1,0 +1,285 @@
+.picker {
+  --ink: #f2f1ed;
+  --muted: #8d8c88;
+  --line: #22221f;
+  min-height: 100vh;
+  padding: 0 clamp(20px, 4vw, 56px) 48px;
+  background:
+    radial-gradient(
+      60rem 30rem at 85% -10%,
+      rgb(139 92 255 / 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      50rem 30rem at -10% 20%,
+      rgb(255 107 61 / 0.08),
+      transparent 60%
+    ),
+    #0b0b0c;
+  color: var(--ink);
+  font-family: "Hf Geist", ui-sans-serif, system-ui, sans-serif;
+}
+
+.picker-header {
+  display: flex;
+  height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.picker-brand {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+.picker-brand span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.picker-hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.picker kbd {
+  display: inline-grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  margin: 0 2px;
+  padding: 0 5px;
+  border: 1px solid #34332f;
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  color: var(--ink);
+  font: 500 12px "Hf Geist Mono", ui-monospace, monospace;
+}
+
+.picker-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 48px;
+  padding: clamp(56px, 10vh, 120px) 0 56px;
+}
+
+.picker-intro h1 {
+  margin: 0;
+  font-size: clamp(44px, 7vw, 104px);
+  font-weight: 620;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+}
+
+.picker-intro h1 em {
+  color: var(--muted);
+  font-family: "Hf Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.picker-intro p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.picker-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.picker-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) minmax(280px, 42%);
+  align-items: center;
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  transition: background 300ms ease;
+}
+
+.picker-number {
+  align-self: start;
+  color: var(--muted);
+  font: 500 14px "Hf Geist Mono", ui-monospace, monospace;
+  transition: color 300ms ease;
+}
+
+.picker-copy {
+  display: grid;
+  gap: 10px;
+}
+
+.picker-copy strong {
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.picker-concept {
+  font-family: "Hf Instrument Serif", Georgia, serif;
+  font-size: 24px;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.picker-detail {
+  max-width: 460px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.picker-palette {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.picker-palette i {
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 50%;
+}
+
+.picker-shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid #262522;
+  border-radius: 14px;
+  transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
+  transform-origin: right center;
+  transition:
+    transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 600ms ease;
+}
+
+.picker-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.picker-open {
+  position: absolute;
+  right: 18px;
+  bottom: 42px;
+  display: inline-flex;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #0b0b0c;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+
+.picker-card:hover .picker-number,
+.picker-card:focus-visible .picker-number {
+  color: var(--accent);
+}
+
+.picker-card:hover .picker-copy strong,
+.picker-card:focus-visible .picker-copy strong {
+  transform: translateX(10px);
+}
+
+.picker-card:hover .picker-shot,
+.picker-card:focus-visible .picker-shot {
+  box-shadow: 0 30px 80px -20px var(--accent);
+  transform: perspective(1200px) rotateY(0) rotateX(0) scale(1.02);
+}
+
+.picker-card:hover .picker-open,
+.picker-card:focus-visible .picker-open {
+  opacity: 1;
+  transform: none;
+}
+
+.picker-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.picker-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 32px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.picker-footer p {
+  margin: 0;
+}
+
+.picker-footer code {
+  color: var(--ink);
+  font-family: "Hf Geist Mono", ui-monospace, monospace;
+}
+
+.picker-footer a {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .picker-intro {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .picker-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .picker-number {
+    align-self: auto;
+  }
+  .picker-shot {
+    transform: none;
+  }
+  .picker-open {
+    display: none;
+  }
+  .picker-hint {
+    display: none;
+  }
+  .picker-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picker *,
+  .picker *::before,
+  .picker *::after {
+    transition: none !important;
+  }
+}
